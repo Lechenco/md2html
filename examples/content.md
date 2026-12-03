@@ -14,11 +14,11 @@ Paragrafo descrevendo o conteudo do arquivo markdown, para isso precisamos de ma
 | Column1 | Column2 | Column3 | Column4 |
 |---------|---------|---------|---------|
 | Item1.1 | Item2.1 | Item3.1 | Item4.1 |
-| Item1.2 | Item2.2 | Item3.2 | Item4.2 |
+| Item1.2 | Item2.2 | Ola, tudo bem? | Item4.2 |
 
 Paragrafo após a tabela, descrevendo o que está acontencendo com os dados da tabela. A `Column3` é bem interessante.
 
-## Còdigo
+## Código
 
 Abaixo um exemplo de código em java
 
@@ -34,3 +34,26 @@ public class MyClass {
 ![image](https://avatars.githubusercontent.com/u/26353985?s=400&u=30111dd9633ecc47f1041c605adf04c86e14cf03&v=4)
 
 
+![teste](../assets/image.jpg)
+
+
+Agora temos mais alguns elementos:
+
+> [!WARNING]
+> 
+> Mensagem de aviso
+
+teste
+
+> [!tip]
+  Mensagem de Dica
+
+
+> [!CAUTION]
+>
+> Mensagem de erro
+
+
+> [!NOTE]
+>
+> Mensagem de anotação

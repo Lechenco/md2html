@@ -6,12 +6,18 @@
     <meta name="description" content="{description}">
     <title>{title}</title>
     <link rel="stylesheet" href={css_styles}>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/base16/black-metal-bathory.min.css" integrity="sha512-22FXZq+EdCxxUxGbRLJxNGFIrv9cfE71XCYe0MHyMGiS8oTHfYNuVQI1RnpTA1yiO8nNbG8hcIztX9nO7DX8EA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js" integrity="sha512-gzqHAlI1hVdzJ4wiQj/MkppDr6zgEdCoBsrXKRidcaZsSPvNQ3Fy5p7PpMt/8mltxTxMHj1Ur5NWbJdqIfpxgA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>hljs.highlightAll();</script>
 </head>
 <body>
     <header>
-        {title}
+        <h1>{title}</h1>
 
-        {description}
+       <p>
+         {description}
+       </p>
+       <p class="tags">{tags}</p>
     </header>
     <div class="content">
         {content}

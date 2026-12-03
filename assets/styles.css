@@ -1,3 +1,6 @@
+* {
+    font-family: sans-serif;
+     }
 html {
     background-color: #F4F1EA;
 }
@@ -10,31 +13,127 @@ body {
 
 header {
     padding: 20px;
-    border-radius: 16px 16px 0px 0px;
-    background-color: #4B8EE8;
+    border-radius: 12px 12px 0px 0px;
+    background-color: #000;
     color: white;
+}
+
+.tags{
+    background-color: white;
+    color: black;
+    padding: 0px 8px;
+    border-radius: 4px;
+    display: inline;
+}
+
+div.content, img, table, pre, .admonition {
+    box-shadow: 2px 1px 61px -50px rgba(0,0,0,1);
+    -webkit-box-shadow: 2px 1px 61px -50px rgba(0,0,0,1);
+    -moz-box-shadow: 2px 1px 61px -50px rgba(0,0,0,1);
 }
 
 div.content {
     padding: 20px;
     background-color: #F4F1EA;
-    -webkit-box-shadow: 1px 0px 2px 1px rgba(58,55,52,0.5); 
-    box-shadow: 1px 0px 2px 1px rgba(58,55,52,0.5);
+}
+
+.content table {
+    text-align: left;
+    line-height: 1.5;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    justify-self: center;
+    margin: 20px 0px;
+}
+
+.content thead {
+    background-color: #000;
+    color: white;
+}
+
+.content tbody {
+    
+}
+
+.content tr {
+}
+
+th, td {
+    padding: 6px 16px;
+}
+
+tbody tr:nth-child(even) {
+	background: color-mix(in srgb, #000, transparent 80%);
+}
+
+tbody tr:last-child {
+    border-radius: 0px 0px 12px 12px;
 }
 
 img {
-    border-radius: 16px;
+    border-radius: 12px;
     justify-self: center;
     display: block;
+    max-width: 100%;
 }
 
-@media print {
-
-    header {
-        padding: 20px;
-        border-radius: 16px 16px 0px 0px;
-        background-color: #4B8EE8;
-        color: white;
-    }
+code {
+    border-radius: 12px;
 }
 
+p code {
+    border-radius: 4px;
+    background-color: #000;
+    color: white;
+    padding: 0px 8px;
+}
+
+.admonition {
+    display: block;
+    background-color: black;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 16px solid gray;
+    margin: 8px 0px;
+}
+.admonition-title {
+    display: none;
+}
+.admonition::before {
+    font-size: 32px;
+}
+
+.warning {
+    border-color: orange;
+}
+
+.warning::before {
+    content: "☣";
+    color: orange;
+}
+
+.note::before {
+    content: "✑";
+    color: cyan;
+}
+.note {
+    border-color: cyan;
+}
+
+.caution::before {
+    content: "☠";
+    color: red;
+}
+.caution {
+    border-color: red;
+}
+
+.tip::before {
+    content: "✓";
+    color: green;
+}
+.tip {
+    border-color: green;
+}

@@ -1,66 +1,38 @@
 import markdown
+import argparse
 import os
+from utils import getRelativePath, getPath
+from render import renderHTML
+from reader import readMarkdownFile
 
-input_path = "./examples/content.md"
-output_path = "./build/index.html"
+from markdown_gfm_admonition import GfmAdmonitionExtension
+
+parser = argparse.ArgumentParser(description="Render Markdown as HTML")
+parser.add_argument("--input", "-i", type=str, help="Path to the markdown input file", required=True)
+parser.add_argument("--output", "-o", type=str, help="Path to the rendered HTML output file", required=True)
+parser.add_argument("--style", "-s", type=str, help="Path to the css extra styles file", required=False)
+parser.add_argument("--template", "-t", type=str, help="Path to HTML template file", default="./templates/example.html")
+
+args = parser.parse_args()
+
+input_path = getPath(args.input)
+output_path = getPath(args.output)
+template_path = getPath(args.template)
+
+
+asset_path = getRelativePath(output_path, "./assets/styles.css")
 format_vars = {
-        "css_styles": "../assets/styles.css"
+        "css_styles": asset_path,
+        "custom_styles": getRelativePath(output_path, getPath(args.style)) if args.style is not None else ""
         }
-
-def readMarkdownFile(file_path: str):
-    md_file = ""
-    with open(file_path) as file:
-        md_file = file.read()
-
-    return extractMetadata(md_file)
-
-def extractMetadata(md_file: str):
-
-    if not md_file.startswith("---"):
-        return {}, md_file
-    
-    end = md_file.index("\n---", 3)
-    fm_raw = md_file[3:end].strip()
-    content = md_file[end + 4:].lstrip("\n")
-
-    
-    metadata = {}
-    for line in fm_raw.splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        key, _, value = line.partition(":")
-        metadata[key.strip()] = value.strip()
-
-    return metadata, content
-
-def renderHTML(content: str, metadata: dict):
-    html_file = ""
-    with open("./templates/example.html", encoding='utf-8') as file:
-        html_file = file.read()
-
-    for k in metadata.keys():
-        html_file = replacePlaceholder(html_file, "{" + k + "}", metadata[k])
-    
-    for k in format_vars.keys():
-         html_file = replacePlaceholder(html_file, "{" + k + "}", format_vars[k])
-
-    html_file = replacePlaceholder(html_file, "{content}", content)
-
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as file:
-        file.write(html_file)
-
-def replacePlaceholder(html_body, placeholder, value):
-    return html_body.replace(placeholder, value)
 
 def main():
     print("Rendenrizando arquivo HTML")
     metadata, md_file = readMarkdownFile(input_path)
     html_parsed = markdown.markdown(md_file, 
-        extensions=['tables', 'fenced_code', 'codehilite'])
+        extensions=['tables', 'fenced_code', 'codehilite', GfmAdmonitionExtension()])
 
-    renderHTML(html_parsed, metadata)
+    renderHTML(html_parsed, metadata, template_path, output_path, format_vars)
     print(f"Html renderizado em {output_path}")
 
 if __name__ == '__main__':
