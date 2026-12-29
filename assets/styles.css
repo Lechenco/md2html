@@ -99,7 +99,9 @@ p code {
     margin: 8px 0px;
 }
 .admonition-title {
-    display: none;
+    display: block;
+    line-height: 1.5;
+    margin: 0px;
 }
 .admonition::before {
     font-size: 32px;

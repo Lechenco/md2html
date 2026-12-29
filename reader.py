@@ -1,12 +1,21 @@
 
-def readMarkdownFile(file_path: str) -> (dict, str):
+from typing import Tuple
+
+
+def readMarkdownFile(file_path: str) -> Tuple[dict, str]:
     md_file = ""
     with open(file_path) as file:
         md_file = file.read()
 
     return extractMetadata(md_file)
 
-def extractMetadata(md_file: str) -> (dict, str):
+def readCSSFile(file_path: str) -> str:
+    css_file = ""
+    with open(file_path) as file :
+        css_file = file.read()
+    return css_file.replace("\n", "")
+
+def extractMetadata(md_file: str) -> Tuple[dict, str]:
 
     if not md_file.startswith("---"):
         return {}, md_file

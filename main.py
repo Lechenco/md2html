@@ -3,7 +3,7 @@ import argparse
 import os
 from utils import getRelativePath, getPath
 from render import renderHTML
-from reader import readMarkdownFile
+from reader import readMarkdownFile, readCSSFile
 
 from markdown_gfm_admonition import GfmAdmonitionExtension
 
@@ -19,11 +19,10 @@ input_path = getPath(args.input)
 output_path = getPath(args.output)
 template_path = getPath(args.template)
 
-
-asset_path = getRelativePath(output_path, "./assets/styles.css")
+asset_path = getPath("./assets/styles.css")
 format_vars = {
-        "css_styles": asset_path,
-        "custom_styles": getRelativePath(output_path, getPath(args.style)) if args.style is not None else ""
+        "css_styles": readCSSFile(asset_path),
+        "custom_styles": readCSSFile(getPath(args.style)) if args.style is not None else ""
         }
 
 def main():
